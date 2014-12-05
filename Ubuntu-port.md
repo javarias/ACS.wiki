@@ -4,7 +4,7 @@ The porting was done for Ubuntu 14.04.1 x86_64
 
 ## Packages required for the compilation
 * g++
-* gfrotran
+* gfortran
 * python-dev
 * bison
 * flex
@@ -19,7 +19,7 @@ The porting was done for Ubuntu 14.04.1 x86_64
 * ant
 
 <code>
-sudo apt-get install g++ gfrotran python-dev bison flex libxml2-dev libxslt2-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant
+sudo apt-get install g++ gfortran python-dev bison flex libxml2-dev libxslt2-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant
 <code>
 
 
