@@ -9,7 +9,7 @@ The porting was done for Ubuntu 14.04.1 x86_64
 * bison
 * flex
 * libxml2-dev
-* libxslt2-dev
+* libxslt1-dev
 * zlib1g-dev
 * autoconf
 * doxygen
@@ -17,9 +17,10 @@ The porting was done for Ubuntu 14.04.1 x86_64
 * procmail (to handle lockfiles)
 * openjdk-7-jdk
 * ant
+* ksh
 
 <code>
-sudo apt-get install g++ gfortran python-dev bison flex libxml2-dev libxslt2-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant
+sudo apt-get install g++ gfortran python-dev bison flex libxml2-dev libxslt1-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant ksh
 <code>
 
 
