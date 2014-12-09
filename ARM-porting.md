@@ -1,9 +1,21 @@
 1. Tool chain configuration
-```
+```bash
+sudo apt-get install gperf texinfo gawk libtool libncurses5-dev
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.20.0.tar.bz2
 tar jxvf crosstool-ng-1.20.0.tar.bz2
 cd crosstool-ng-1.20.0/
-./configure --prefix=/opt/
+sudo mkdir /opt/crosstools
+sudo chown <user> -R crosstools/
+sudo chgrp <user> -R crosstools/
+./configure --prefix=/opt/crosstools/
+make -j4
+make install
+unset LD_LIBRARY_PATH
+export PATH=$PATH:/opt/crosstools/bin
+ct-ng menuconfig
+ct-ng list-samples
+ct-ng armv6-rpi-linux-gnueabi
+ct-ng build.4
 ```
 1. Compile TAO (cross chain)
 1. Compile ACS (cross chain, only C++)
