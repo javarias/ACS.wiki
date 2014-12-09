@@ -18,6 +18,18 @@ ct-ng armv6-rpi-linux-gnueabi
 ct-ng build.4
 ```
 1. Compile TAO (cross chain)
+```bash
+source ACS/LGPL/acsBUILD/config/.acs/.bash_profile.acs -r
+source ACS/armv6-rpi-linux-gnueabi/bash_profile.cross.acs
+cd ACS/armv6-rpi-linux-gnueabi/
+cp platform_macros.GNU $(ACSROOT)/../TAO/ACE_wrappers/build/linux/include/makeinclude/platform_macros.GNU
+cp config.h $(ACSROOT)/../TAO/ACE_wrappers/build/linux/ace/config.h
+cp platform_linux_common.GNU $(ACSROOT)/../TAO/ACE_wrappers/include/makeinclude/platform_linux_common.GNU
+cp platform_linux.GNU $(ACSROOT)/../TAO/ACE_wrappers/include/makeinclude/platform_linux.GNU
+cd $ACE_ROOT/TAO/tao ; make -j4
+cd $ACE_ROOT/TAO/orbsvcs; make -j4
+cd $ACE_ROOT/TAO/utils; make -j4
+```
 1. Compile ACS (cross chain, only C++)
 1. Deployment in the ARM
 1. Linux RT (or vanilla low latency)
