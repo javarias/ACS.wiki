@@ -17,7 +17,7 @@ ct-ng list-samples
 ct-ng armv6-rpi-linux-gnueabi
 ct-ng build.4
 ```
-1. Compile TAO (cross chain)
+2. Compile TAO (cross chain)
 ```bash
 source ACS/LGPL/acsBUILD/config/.acs/.bash_profile.acs -r
 source ACS/armv6-rpi-linux-gnueabi/bash_profile.cross.acs
@@ -30,7 +30,7 @@ cd $ACE_ROOT/TAO/tao ; make -j4
 cd $ACE_ROOT/TAO/orbsvcs; make -j4
 cd $ACE_ROOT/TAO/utils; make -j4
 ```
-1. Compile ACS (cross chain, only C++)
+3. Compile ACS (cross chain, only C++)
 1. Deployment in the ARM
 1. Linux RT (or vanilla low latency)
 1. Driver CAN over linux kernel
