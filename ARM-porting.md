@@ -2,7 +2,7 @@
 
 This effort to port ACS to ARM processors is based on raspberry pi platform <http://www.raspberrypi.org> (rpi). Raspberry Pi B+ model is the model that will be used, this board has a armv6 processor, 512 MB RAM (shared with the video core).
 
-This page will only covers the C++ compilation of the ACS. The java and python parts of the porting are trivial, given the nature of those programming languages.
+This page only covers the C++ compilation of the ACS. The java and python parts of the porting are trivial, given the nature of those programming languages.
 
 ## Preliminary setup
 
