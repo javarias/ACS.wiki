@@ -66,14 +66,10 @@ cd $ACE_ROOT/TAO/utils; make -j4
 * Compile ACS (cross chain, only C++)
 ```
 cd 
-```
 ~/scm/ACS
 git clean -df
 MAKE_ONLY=C++ make
 ```
+
 * Deployment in the ARM
-The results will be in `/alma/armv6-rpi-linux-gnueabi/ACS-2014.4/`. Copy that directory to the SD card directly to `<path_to_mounted_sd_card>/alma/armv6-rpi-linux-gnueabi/ACS-2014.4` to
-* Linux RT (or vanilla low latency)
-* Driver CAN over linux kernel
-* Build amb Manager to be used in user space
-* Simulate device using arduino (only at CAN level)
+The results should be in /alma/armv6-rpi-linux-gnueabi/ACS-2014.4/`. Copy that directory to the SD card directly to `<path_to_mounted_sd_card>/alma/armv6-rpi-linux-gnueabi/ACS-2014.4`, or rsync'd it to the running rpi system.
