@@ -16,9 +16,9 @@ There is a branch ready to be used in Ubuntu 14.04 <https://github.com/javarias/
 
 ## Detailed steps
 
-1. Clone and checkout ACS from the special branch <https://github.com/javarias/ACS/tree/armv6-port>. 
-1. Build ACS for the host platform using the branch from above, the procedure is similar to what is described in <https://github.com/ACS-Community/ACS/wiki/Repository%20Contents>
-1. Tool chain configuration, based on crosstool-ng. Note that the configuration of crosstool-ng must be based according your ARM board. crosstool-ng comes with a raspberry pi (linux raspbian armv6) profile.
+* Clone and checkout ACS from the special branch <https://github.com/javarias/ACS/tree/armv6-port>. 
+* Build ACS for the host platform using the branch from above, the procedure is similar to what is described in <https://github.com/ACS-Community/ACS/wiki/Repository%20Contents>
+*  Once the ACS installation in the host is done, it is necessary to configure the toolchain based on crosstool-ng. Note that the configuration of crosstool-ng must be based according your ARM board. crosstool-ng comes with a raspberry pi (linux raspbian armv6) profile.
 ```bash
 sudo apt-get install gperf texinfo gawk libtool libncurses5-dev
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.20.0.tar.bz2
@@ -37,7 +37,7 @@ ct-ng list-samples
 ct-ng armv6-rpi-linux-gnueabi
 ct-ng build.4
 ```
-1. Compile TAO (cross chain)
+* Compile TAO (cross chain)
 ```bash
 source ACS/LGPL/acsBUILD/config/.acs/.bash_profile.acs -r
 source ACS/armv6-rpi-linux-gnueabi/bash_profile.cross.acs
@@ -50,9 +50,9 @@ cd $ACE_ROOT/TAO/tao ; make -j4
 cd $ACE_ROOT/TAO/orbsvcs; make -j4
 cd $ACE_ROOT/TAO/utils; make -j4
 ```
-1. Compile ACS (cross chain, only C++)
-1. Deployment in the ARM
-1. Linux RT (or vanilla low latency)
-1. Driver CAN over linux kernel
-1. Build amb Manager to be used in user space
-1. Simulate device using arduino (only at CAN level)
+* Compile ACS (cross chain, only C++)
+* Deployment in the ARM
+* Linux RT (or vanilla low latency)
+* Driver CAN over linux kernel
+* Build amb Manager to be used in user space
+* Simulate device using arduino (only at CAN level)
