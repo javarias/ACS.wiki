@@ -72,4 +72,4 @@ MAKE_ONLY=C++ make
 ```
 
 * Deployment in the ARM
-The results should be in /alma/armv6-rpi-linux-gnueabi/ACS-2014.4/`. Copy that directory to the SD card directly to `<path_to_mounted_sd_card>/alma/armv6-rpi-linux-gnueabi/ACS-2014.4`, or rsync'd it to the running rpi system.
+The results should be in `/alma/armv6-rpi-linux-gnueabi/ACS-2014.4/`. Copy that directory to the SD card directly to `<path_to_mounted_sd_card>/alma/armv6-rpi-linux-gnueabi/ACS-2014.4`, or rsync'd it to the running rpi system.
