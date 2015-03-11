@@ -1,4 +1,24 @@
-1. Tool chain configuration
+# ACS ARM porting
+
+This effort to port ACS to ARM processors is based on raspberry pi platform <http://www.raspberrypi.org> (rpi). Raspberry Pi B+ model is the model that will be used, this board has a armv6 processor, 512 MB RAM (shared with the video core).
+
+This page will only covers the C++ compilation of the ACS. The java and python parts of the porting are trivial, given the nature of those programming languages.
+
+## Preliminary setup
+
+The porting will be done used a cross compilation in a host computer. **Host** computer is defined as a PC or workstation containing a full ACS installation, it assumed that the host is a x86 or X86_64 computer running Ubuntu 14.04.
+
+In other hand, the **target** platform is the rpi board. The board must have raspbian installed and enough space in the SD card or another USB disk. The installation of ACS binaries for rpi will use up to 1 GB of free space. 
+
+To achieve the cross compilation, it is necessary to install in the host a compiler, able to create ARM ELFs binaries, and the libraries for the target platform. This is what is called the **toolchain**
+
+There is a branch ready to be used in Ubuntu 14.04 <https://github.com/javarias/ACS/tree/armv6-port>, this tutorial might work for other linux platforms, but that has not been tested and there is no guarantee that this procedure will work.
+
+## Detailed steps
+
+1. Clone and checkout ACS from the special branch <https://github.com/javarias/ACS/tree/armv6-port>. 
+1. Build ACS for the host platform using the branch from above, the procedure is similar to what is described in <https://github.com/ACS-Community/ACS/wiki/Repository%20Contents>
+1. Tool chain configuration, based on crosstool-ng. Note that the configuration of crosstool-ng must be based according your ARM board. crosstool-ng comes with a raspberry pi (linux raspbian armv6) profile.
 ```bash
 sudo apt-get install gperf texinfo gawk libtool libncurses5-dev
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.20.0.tar.bz2
