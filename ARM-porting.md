@@ -37,15 +37,28 @@ ct-ng list-samples
 ct-ng armv6-rpi-linux-gnueabi
 ct-ng build.4
 ```
-* Compile TAO (cross chain)
+* Build TAO for the target 
 ```bash
 source ACS/LGPL/acsBUILD/config/.acs/.bash_profile.acs -r
 source ACS/armv6-rpi-linux-gnueabi/bash_profile.cross.acs
-cd ACS/armv6-rpi-linux-gnueabi/
-cp platform_macros.GNU $(ACSROOT)/../TAO/ACE_wrappers/build/linux/include/makeinclude/platform_macros.GNU
-cp config.h $(ACSROOT)/../TAO/ACE_wrappers/build/linux/ace/config.h
-cp platform_linux_common.GNU $(ACSROOT)/../TAO/ACE_wrappers/include/makeinclude/platform_linux_common.GNU
-cp platform_linux.GNU $(ACSROOT)/../TAO/ACE_wrappers/include/makeinclude/platform_linux.GNU
+mkdir -p $ACSROOT
+cd $ACSROOT/
+tar -xvzf ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO-5.8.1.tar.gz
+cd $ACSROOT/../TAO/
+./bin/create_ace_build linux
+
+cd $ACE_ROOT/
+patch -p1 < ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO_PATCHES/TAO_IDLsuppress_unique_guards_opt.patch
+patch -p1 < ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO_PATCHES/TAOLog.patch
+patch -p1 < ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO_PATCHES/AVtimeout.patch
+patch -p1 < ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO_PATCHES/TAO_IFR_Service_preloaded_CORBA_module.patch
+patch -p1 < ~/scm/ACS/ExtProd/PRODUCTS/ACE+TAO_PATCHES/TAO_IFR_Inheritance_problems_workaround.patch
+
+cp platform_macros.GNU $ACSROOT/../TAO/ACE_wrappers/build/linux/include/makeinclude/platform_macros.GNU
+cp config.h $ACSROOT/../TAO/ACE_wrappers/build/linux/ace/config.h
+cp platform_linux_common.GNU $ACSROOT/../TAO/ACE_wrappers/include/makeinclude/platform_linux_common.GNU
+cp platform_linux.GNU $ACSROOT/../TAO/ACE_wrappers/include/makeinclude/platform_linux.GNU
+
 cd $ACE_ROOT/TAO/tao ; make -j4
 cd $ACE_ROOT/TAO/orbsvcs; make -j4
 cd $ACE_ROOT/TAO/utils; make -j4
