@@ -6,7 +6,7 @@ This page only covers the C++ compilation of the ACS. The java and python parts 
 
 ## Preliminary setup
 
-The porting will be done used a cross compilation in a host computer. **Host** computer is defined as a PC or workstation containing a full ACS installation, it assumed that the host is a x86 or X86_64 computer running Ubuntu 14.04.
+The porting will be done used a cross compilation in a host computer. **Host** computer is defined as a PC or workstation containing a full ACS installation, it is assumed that the host is a x86 or X86_64 computer running Ubuntu 14.04.
 
 In other hand, the **target** platform is the rpi board. The board must have raspbian installed and enough space in the SD card or another USB disk. The installation of ACS binaries for rpi will use up to 1 GB of free space. 
 
