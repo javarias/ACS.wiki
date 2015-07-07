@@ -18,9 +18,10 @@ The porting was done for Ubuntu 14.04.2 x86_64
 * openjdk-7-jdk
 * ant
 * ksh
+* maven
 
 <code>
-sudo apt-get install g++ gfortran python-dev bison flex libxml2-dev libxslt1-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant ksh
+sudo apt-get install g++ gfortran python-dev bison flex libxml2-dev libxslt1-dev zlib1g-dev autoconf doxygen valgrind procmail openjdk-7-jdk ant ksh maven
 <code>
 
 
