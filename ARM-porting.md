@@ -59,6 +59,7 @@ cp config.h $ACSROOT/../TAO/ACE_wrappers/build/linux/ace/config.h
 cp platform_linux_common.GNU $ACSROOT/../TAO/ACE_wrappers/include/makeinclude/platform_linux_common.GNU
 cp platform_linux.GNU $ACSROOT/../TAO/ACE_wrappers/include/makeinclude/platform_linux.GNU
 
+cd $ACE_ROOT ; make -j4
 cd $ACE_ROOT/TAO/tao ; make -j4
 cd $ACE_ROOT/TAO/orbsvcs; make -j4
 cd $ACE_ROOT/TAO/utils; make -j4
